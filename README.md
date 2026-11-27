@@ -36,19 +36,19 @@
 
 ## ✨ 功能特性
 
-| 功能 | 说明 |
-|---|---|
-| **一键启动** | 点击「启动」即可后台拉起 `frpc.exe -c frpc.toml`，无需命令行 |
-| **一键停止** | 强制终止所有 `frpc.exe` 进程，与 `taskkill /f /im frpc.exe` 等效 |
-| **实时日志** | frpc 的标准输出实时显示在深色终端风格面板中，同时写入 `frpc.log` |
-| **日志分类着色** | 正常/成功/警告/错误信息自动着色，一眼识别状态 |
-| **自动加载历史日志** | 启动时自动读取最近 300 行历史日志 |
-| **开机自动启动** | 一键注册系统计划任务，开机时以 `SYSTEM + HIGHEST` 权限运行 frpc |
-| **UAC 自动提权** | 操作计划任务时自动弹出管理员授权，无需手动以管理员身份运行程序 |
-| **版本号悬停提示** | 鼠标悬停在程序路径上，气泡显示 `frpc -v` 版本号 |
-| **自动识别配置** | 自动查找 `frpc.toml` / `frpc.ini` / `frpc.yaml` / `frpc.yml` / `frpc.json` |
-| **状态实时刷新** | 每 2 秒自动检测运行状态，颜色徽章显示「运行中/已停止」 |
-| **退出防误杀** | 关闭窗口时若 frpc 仍在运行，会询问是否停止后再退出 |
+| 功能                 | 说明                                                         |
+| -------------------- | ------------------------------------------------------------ |
+| **一键启动**         | 点击「启动」即可后台拉起 `frpc.exe -c frpc.toml`，无需命令行 |
+| **一键停止**         | 强制终止所有 `frpc.exe` 进程，与 `taskkill /f /im frpc.exe` 等效 |
+| **实时日志**         | frpc 的标准输出实时显示在深色终端风格面板中，同时写入 `frpc.log` |
+| **日志分类着色**     | 正常/成功/警告/错误信息自动着色，一眼识别状态                |
+| **自动加载历史日志** | 启动时自动读取最近 300 行历史日志                            |
+| **开机自动启动**     | 一键注册系统计划任务，开机时以 `SYSTEM + HIGHEST` 权限运行 frpc |
+| **UAC 自动提权**     | 操作计划任务时自动弹出管理员授权，无需手动以管理员身份运行程序 |
+| **版本号悬停提示**   | 鼠标悬停在程序路径上，气泡显示 `frpc -v` 版本号              |
+| **自动识别配置**     | 自动查找 `frpc.toml` / `frpc.ini` / `frpc.yaml` / `frpc.yml` / `frpc.json` |
+| **状态实时刷新**     | 每 2 秒自动检测运行状态，颜色徽章显示「运行中/已停止」       |
+| **退出防误杀**       | 关闭窗口时若 frpc 仍在运行，会询问是否停止后再退出           |
 
 ---
 
@@ -106,11 +106,15 @@ pyinstaller -F -w -n frpc_manager frpc_manager.py
 ### ▶ 启动 / ■ 停止
 
 - 点击「启动」后，工具会以子进程方式执行：
+
   ```bat
   frpc.exe -c <自动识别的配置文件>
   ```
+
 - frpc 的输出会被捕获：**同时**写入 `frpc.log` 并实时推送到 GUI 日志面板。
+
 - 点击「停止」会执行 `taskkill /f /im frpc.exe`，终止所有 frpc 进程（**与你的 `停止.bat` 行为一致**）。
+
 - 若 frpc 已由外部（例如 `启动.bat` / `启动.vbs` / 开机任务）拉起，工具也能识别并显示为「运行中」。
 
 ### 📄 日志
@@ -167,12 +171,15 @@ schtasks /delete /tn "内网穿透" /f
 ### 🖱 版本号悬停提示
 
 - 鼠标悬停在「📁 程序」这一行的 `frpc.exe` 路径上约 0.4 秒，会弹出气泡：
+
   ```
   📌 frpc 版本：0.52.0
-
+  
   frpc version 0.52.0
   ```
+
 - 版本号通过后台线程执行 `frpc -v` 获取（**超时 5s**，不阻塞界面）。
+
 - 启动时自动获取一次，日志区也会打印一行记录。
 
 ---
@@ -184,10 +191,13 @@ schtasks /delete /tn "内网穿透" /f
 请检查：
 
 1. 计划任务是否创建成功——可在 cmd 中执行：
+
    ```bat
    schtasks /query /tn "内网穿透"
    ```
+
 2. 任务属性中「使用最高权限运行」应已勾选、用户为 `SYSTEM`、触发器为「系统启动时」。
+
 3. 若 frpc 依赖当前用户的网络环境（如 VPN），SYSTEM 用户下可能无法连通。可改为 `/ru <用户名> /rp <密码>` 指定用户身份，或在代码中将 `/ru SYSTEM` 调整为你的登录账户。
 
 ### Q2：为什么非管理员运行时，勾选框显示「未勾选」，但任务实际存在？
@@ -230,8 +240,8 @@ self.proc = subprocess.Popen(
 ## 🗂 目录结构
 
 ```
-frpc-manager/
-├── frpc_manager.py       # 主程序（单文件）
+frpc_assist/
+├── frpc_assist.py      # 主程序（单文件）
 ├── README.md             # 本文件
 ├── LICENSE               # MIT
 └── screenshot.png        # 界面截图（可选）
@@ -252,15 +262,15 @@ frpc-manager/
 
 ## 🧱 技术实现简述
 
-| 模块 | 说明 |
-|---|---|
-| GUI | `tkinter` + `ttk.ScrolledText` + 自定义卡片/按钮/Tooltip |
-| 进程管理 | `subprocess.Popen` + 独立读取线程 + `queue` 队列回传 UI |
-| 日志着色 | `Text.tag_config` 五类标签（info/ok/warn/err/old） |
-| 提权 | `ShellExecuteExW(verb="runas")` + `WaitForSingleObject` 等待退出码 |
-| 计划任务 | `schtasks /create` / `schtasks /delete` |
-| 权限判断 | `shell32.IsUserAnAdmin` + 注册表兜底 |
-| 状态检查 | `tasklist /FI "IMAGENAME eq frpc.exe"` 每 2s 轮询 |
+| 模块     | 说明                                                         |
+| -------- | ------------------------------------------------------------ |
+| GUI      | `tkinter` + `ttk.ScrolledText` + 自定义卡片/按钮/Tooltip     |
+| 进程管理 | `subprocess.Popen` + 独立读取线程 + `queue` 队列回传 UI      |
+| 日志着色 | `Text.tag_config` 五类标签（info/ok/warn/err/old）           |
+| 提权     | `ShellExecuteExW(verb="runas")` + `WaitForSingleObject` 等待退出码 |
+| 计划任务 | `schtasks /create` / `schtasks /delete`                      |
+| 权限判断 | `shell32.IsUserAnAdmin` + 注册表兜底                         |
+| 状态检查 | `tasklist /FI "IMAGENAME eq frpc.exe"` 每 2s 轮询            |
 
 **为什么不用 `runas` 重启整个程序？**
 
