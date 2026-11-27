@@ -227,15 +227,6 @@ self.proc = subprocess.Popen(
 )
 ```
 
-### Q5：双击 exe 报 `SyntaxError: Non-UTF-8 code ...`
-
-**不要**用 `python main.exe` 运行 exe。exe 是独立可执行文件，直接双击即可；源码文件请用 `python main.py`。
-
-### Q6：可以同时运行多个 frpc 实例吗？
-
-**不可以**。工具的「停止」逻辑与你的 `停止.bat` 一致（`taskkill /f /im frpc.exe`），会终止所有 frpc.exe。如需管理多实例，请为每个实例配置不同的 `-c` 配置文件与任务名，并相应修改源码。
-
----
 
 ## 🗂 目录结构
 
