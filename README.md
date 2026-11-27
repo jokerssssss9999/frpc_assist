@@ -12,8 +12,8 @@
 ---
 
 ## 📸 界面预览
+<img width="815" height="717" alt="6e61ea39-9321-45c6-bf51-b79a1d8289b1" src="https://github.com/user-attachments/assets/cfc3e7b1-0cda-4b2b-961b-d3b676a75e23" />
 
-> *（此处替换为你本地的运行截图）*
 
 ```
 ┌──────────────────────────────────────────────┐
